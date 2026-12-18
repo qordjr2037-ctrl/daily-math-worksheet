@@ -42,6 +42,8 @@ table{border-collapse:collapse;width:100%;background:#fff}td,th{border:1px solid
 <h2>단계 순서와 기준 시간</h2>
 <p>아래 순서대로 한 단계씩 올라가면 됩니다. 학년은 교과서에서 보통 배우는 때를 대략 적은 것이고, 아이 속도에 맞추면 됩니다. 기준 시간은 한 문항 평균 초로, 정답률 95% 이상이면서 기준 시간 안에 풀면 다음 단계로 넘어가도 좋다는 표시가 나옵니다.</p>
 <table><thead><tr><th>단계</th><th>보통 배우는 때</th><th>문항당 기준 시간</th></tr></thead><tbody id="tb"></tbody></table>
+<h2>단계별 학습지 바로 가기</h2>
+<p><a href="./addition-within-9/">1학년 덧셈 학습지</a> · <a href="./carry-addition-grade1/">받아올림 덧셈 학습지</a> · <a href="./borrow-subtraction-grade1/">받아내림 뺄셈 학습지</a> · <a href="./two-digit-addition/">두 자리 수 덧셈 학습지</a> · <a href="./two-digit-subtraction/">두 자리 수 뺄셈 학습지</a> · <a href="./gugudan/">구구단 학습지</a> · <a href="./three-digit-addition/">세 자리 수 덧셈 학습지</a> · <a href="./three-digit-subtraction/">세 자리 수 뺄셈 학습지</a> · <a href="./two-digit-by-one-digit-multiplication/">두 자리 곱하기 한 자리 학습지</a> · <a href="./two-digit-by-two-digit-multiplication/">두 자리 곱하기 두 자리 학습지</a> · <a href="./gugudan-division/">3학년 나눗셈 학습지</a> · <a href="./division-with-remainder/">나머지 있는 나눗셈 학습지</a></p>
 <h2>매일 10~20분이면 충분합니다</h2>
 <p>연산은 한 번에 오래 하는 것보다 날마다 조금씩, 조금 쉽다 싶은 단계에서 빠르고 정확하게 푸는 것을 반복할 때 실력이 붙습니다. 정답률이 90%보다 낮으면 같은 단계를 하루 더 하고, 틀린 문제만 다시 풀게 하세요. 「틀린 문제만 다시」 단추가 틀린 문항만 모아 다시 보여 줍니다.</p>
 <h2>출력할 때</h2>
@@ -73,7 +75,7 @@ d:{n:'(두 자리)÷(한 자리), 나머지 있음',g:'3학년',sec:12,f:functio
 function make(t,n,s,o){var r=rng(s),L=[],seen={},k=0;while(L.length<n&&k<n*50){k++;var p=T[t].f(r,o),key=p.slice(0,3).join(' ');if(seen[key]&&k<n*20)continue;seen[key]=1;L.push(p)}return L}
 
 var $=function(i){return document.getElementById(i)},P=new URLSearchParams(location.search),cur=[],t0=0,today=+(new Date().toISOString().slice(0,10).replace(/-/g,''));
-var keys=Object.keys(T);keys.forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=T[k].n+' ('+T[k].g+')';$('ty').appendChild(o);var tr=document.createElement('tr');tr.innerHTML='<td>'+T[k].n+'</td><td>'+T[k].g+'</td><td>'+T[k].sec+'초</td>';$('tb').appendChild(tr)});
+var S={"a1":"addition-within-9","a1c":"carry-addition-grade1","s1b":"borrow-subtraction-grade1","a2":"two-digit-addition","s2":"two-digit-subtraction","g":"gugudan","a3":"three-digit-addition","s3":"three-digit-subtraction","m21":"two-digit-by-one-digit-multiplication","m22":"two-digit-by-two-digit-multiplication","d0":"gugudan-division","d":"division-with-remainder"};var keys=Object.keys(T);keys.forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=T[k].n+' ('+T[k].g+')';$('ty').appendChild(o);var tr=document.createElement('tr');tr.innerHTML='<td><a href="./'+S[k]+'/">'+T[k].n+'</a></td><td>'+T[k].g+'</td><td>'+T[k].sec+'초</td>';$('tb').appendChild(tr)});
 for(var d=2;d<=9;d++){var l=document.createElement('label');l.innerHTML='<input type="checkbox" value="'+d+'" checked> '+d+'단';$('dans').appendChild(l)}
 var st={t:P.get('t')in T?P.get('t'):'a1c',n:+P.get('n')||20,s:+P.get('s')||today,o:(P.get('o')||'').split('').map(Number).filter(function(x){return x>=2&&x<=9})};
 $('ty').value=st.t;$('n').value=String(st.n);if(st.o.length)[].forEach.call($('dans').querySelectorAll('input'),function(c){c.checked=st.o.indexOf(+c.value)>=0});
